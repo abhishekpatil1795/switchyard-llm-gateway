@@ -25,6 +25,7 @@ def success(req):
 async def setup(monkeypatch):
     key = secrets.token_hex(24)
     team = secrets.token_hex(12)
+    sibling, other = secrets.token_hex(24), secrets.token_hex(24)
     monkeypatch.setenv("DEEPSEEK_API_KEY", secrets.token_hex())
     monkeypatch.setenv("DEEPSEEK_MODEL", "mock")
     for provider in ("DEEPSEEK", "OLLAMA"):
@@ -35,13 +36,30 @@ async def setup(monkeypatch):
         monkeypatch.setenv(
             "TEAMS_JSON",
             json.dumps(
-                [dict(name=team, keys=[key], burst=burst, refill=0.001, budget=budget)]
+                [
+                    dict(
+                        name=team,
+                        keys=[key, sibling],
+                        burst=burst,
+                        refill=0.001,
+                        budget=budget,
+                    ),
+                    dict(
+                        name=team + "2",
+                        keys=[other],
+                        burst=burst,
+                        refill=0.001,
+                        budget=budget,
+                    ),
+                ]
             ),
         )
         await lifespan.__aenter__()
         app.state.client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
         return client
 
+    start.sibling = sibling
+    start.other = other
     lifespan = app.router.lifespan_context(app)
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=app),
@@ -130,3 +148,27 @@ async def test_storage_failure(setup, monkeypatch):
 
     monkeypatch.setattr(app.state.redis, "eval", down)
     assert (await c.post(URL, json=BODY)).status_code == 503
+
+
+async def test_key_rotation_and_team_isolation(setup):
+    c = await setup(burst=1)
+    assert (await c.post(URL, json=BODY)).status_code == 200
+    for key, expected in [(setup.sibling, 429), (setup.other, 200)]:
+        r = await c.post(URL, json=BODY, headers={"Authorization": "Bearer " + key})
+        assert r.status_code == expected
+
+
+@pytest.mark.parametrize(
+    "usage,reported,charged",
+    [
+        (None, 0, 51),
+        ({"prompt_tokens": 2, "completion_tokens": 1}, 3, 3),
+        ({"prompt_tokens": 100, "completion_tokens": 1}, 101, 51),
+    ],
+)
+async def test_reconciliation(setup, usage, reported, charged):
+    c = await setup(lambda req: httpx.Response(200, json={**OK, "usage": usage}))
+    assert (await c.post(URL, json=BODY)).status_code == 200
+    row = (await c.get("/v1/usage")).json()
+    assert row["spent"] == charged and row["held"] == 0
+    assert row["reported_cost"] == reported
