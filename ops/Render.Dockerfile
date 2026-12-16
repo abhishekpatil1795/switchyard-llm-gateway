@@ -1,5 +1,5 @@
 FROM ghcr.io/ggml-org/llama.cpp:server@sha256:d7bc6cb6d0c55b20fa7e61fc2dc1398190b89e8911b9cac146fe2aee7a9efcbe
-RUN apt-get update && apt-get install -y --no-install-recommends redis-server postgresql libgomp1 curl && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends redis-server libgomp1 curl && rm -rf /var/lib/apt/lists/*
 ENTRYPOINT []
 ENV LD_LIBRARY_PATH=/app
 RUN /app/llama-server --version
@@ -9,6 +9,6 @@ WORKDIR /srv
 COPY pyproject.toml uv.lock ./
 RUN uv sync --python /usr/bin/python3 --frozen --no-dev --no-install-project
 COPY gateway gateway
-COPY ops/demo.sh .
-USER postgres
+COPY ops/demo.sh ops/supabase-ca.crt ./
+USER 10001
 CMD ["sh","demo.sh"]

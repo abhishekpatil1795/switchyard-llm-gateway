@@ -5,3 +5,4 @@
 !uv.lock
 **/__pycache__
 !ops/demo.sh
+!ops/supabase-ca.crt

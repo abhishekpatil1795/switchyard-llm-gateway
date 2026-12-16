@@ -84,12 +84,13 @@ async def lifespan(app):
         raise RuntimeError("Invalid team or provider settings") from None
     s.breakers = {p.name: Breaker() for p in s.providers}
     s.timeout = 90
+    managed = os.getenv("LEDGER_SCHEMA") == "switchyard"
     async with (
         asyncpg.create_pool(
             os.environ["DATABASE_URL"],
             min_size=1,
-            max_size=12,
-            timeout=4,
+            max_size=5 if managed else 12,
+            timeout=12 if managed else 4,
             command_timeout=4,
         ) as s.db,
         Redis.from_url(
@@ -100,8 +101,15 @@ async def lifespan(app):
         ) as s.client,
     ):
         async with s.db.acquire() as conn, conn.transaction():
-            await conn.execute("SELECT pg_advisory_xact_lock(138727)")
-            await conn.execute(SCHEMA)
+            if managed:
+                if await conn.fetchval("SELECT current_schema()") != "switchyard":
+                    raise RuntimeError("Unexpected ledger schema")
+                await conn.execute(
+                    "SELECT opening_tokens FROM accounts, requests LIMIT 0"
+                )
+            else:
+                await conn.execute("SELECT pg_advisory_xact_lock(138727)")
+                await conn.execute(SCHEMA)
         await s.redis.ping()
         yield
 
@@ -148,7 +156,7 @@ async def usage(request: Request):
         async with asyncio.timeout(5):
             row = await request.app.state.db.fetchrow(
                 """SELECT spent,held,
-            (SELECT coalesce(sum(prompt+completion),0) FROM requests WHERE team=$1) AS tokens,
+            opening_tokens + (SELECT coalesce(sum(prompt+completion),0) FROM requests WHERE team=$1) AS tokens,
             (SELECT coalesce(sum(cost),0) FROM requests WHERE team=$1) AS reported_cost
             FROM accounts WHERE team=$1""",
                 team.name,

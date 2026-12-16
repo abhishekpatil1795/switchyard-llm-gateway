@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS accounts (
  team text PRIMARY KEY, spent bigint NOT NULL DEFAULT 0 CHECK(spent>=0),
  held bigint NOT NULL DEFAULT 0 CHECK(held>=0)
 );
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS opening_tokens bigint NOT NULL DEFAULT 0 CHECK (opening_tokens>=0);
 CREATE TABLE IF NOT EXISTS requests (
  id uuid PRIMARY KEY, team text REFERENCES accounts, created_at timestamptz DEFAULT now(),
  reserved bigint NOT NULL, status text DEFAULT 'pending', provider text,
