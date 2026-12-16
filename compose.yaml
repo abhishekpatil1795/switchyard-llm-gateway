@@ -1,0 +1,56 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run bootstrap}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [cache:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
+  ollama:
+    image: ollama/ollama:latest
+    volumes: [models:/root/.ollama]
+  gateway:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db/postgres
+      REDIS_URL: redis://redis:6379
+      TEAMS_JSON: ${TEAMS_JSON:?run bootstrap}
+      OLLAMA_URL: http://ollama:11434/v1
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:0.5b}
+      OLLAMA_INPUT: ${OLLAMA_INPUT:-0}
+      OLLAMA_OUTPUT: ${OLLAMA_OUTPUT:-0}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-}
+      DEEPSEEK_INPUT: ${DEEPSEEK_INPUT:-}
+      DEEPSEEK_OUTPUT: ${DEEPSEEK_OUTPUT:-}
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      ollama: {condition: service_started}
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes: [./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:12.1.1
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?run bootstrap}
+    volumes:
+      - ./ops/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/dashboard.json:/var/lib/grafana/dashboards/switchyard.json:ro
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  pg:
+  cache:
+  models:

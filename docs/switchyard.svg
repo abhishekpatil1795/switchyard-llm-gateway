@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="308" viewBox="0 0 1200 308" role="img" aria-label="Switchyard. Local-first LLM gateway.">
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#394757"/></pattern>
+  <linearGradient id="bg"><stop stop-color="#09131f"/><stop offset="1" stop-color="#102538"/></linearGradient>
+  <linearGradient id="rail"><stop stop-color="#45e4c0" stop-opacity="0"/><stop offset=".25" stop-color="#45e4c0"/><stop offset="1" stop-color="#83fbda"/></linearGradient>
+</defs>
+<rect width="1200" height="308" rx="20" fill="url(#bg)"/>
+<rect x="534" width="646" height="308" fill="url(#grid)"/>
+<g font-family="Verdana, sans-serif">
+<text x="62" y="75" fill="#68edcc" font-size="15" letter-spacing="4">LOCAL-FIRST LLM GATEWAY</text>
+<text x="56" y="171" fill="#f6fbff" font-size="80" font-weight="700" letter-spacing="-5">Switchyard</text>
+<text x="63" y="227" fill="#b2c6d7" font-size="21">Route requests. Bound spend. Track token usage.</text>
+</g>
+<g fill="none" stroke-width="7" stroke-linecap="round">
+<path d="M575 166H765Q806 166 841 201T915 236H1120" stroke="#7893fb"/>
+<path d="M562 142H746Q788 142 825 106T905 70H1120" stroke="url(#rail)"/>
+<path d="M835 154H1120" stroke="#566980" stroke-width="3" stroke-dasharray="3 12"/>
+<g fill="#0d2030">
+<circle cx="942" cy="70" r="11" stroke="#65ebc9"/>
+<circle cx="1025" cy="236" r="11" stroke="#7893fb"/>
+<rect x="689" y="115" width="78" height="78" rx="20" stroke="#eff8ff"/>
+</g>
+<path d="M712 142H743M712 166H743M735 134L743 142L735 150M720 158L712 166L720 174" stroke="#eff8ff" stroke-width="4"/>
+</g>
+</svg>

@@ -1,0 +1,23 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.8"
+          python-version: "3.13"
+      - run: uv sync --locked
+      - run: uv run ruff check && uv run ruff format --check
+      - run: uv run python scripts/bootstrap.py
+      - run: docker compose -f compose.test.yaml up -d --wait
+      - run: uv run python scripts/check.py
+      - run: uv run python -m scripts.load -n 100 -c 4
+      - run: docker compose config --quiet && docker compose build gateway
+      - if: always()
+        run: docker compose -f compose.test.yaml down

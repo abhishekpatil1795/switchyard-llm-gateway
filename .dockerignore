@@ -1,0 +1,7 @@
+*
+!gateway/
+!gateway/*.py
+!pyproject.toml
+!uv.lock
+**/__pycache__
+!ops/demo.sh
