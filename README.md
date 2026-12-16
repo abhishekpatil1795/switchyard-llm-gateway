@@ -10,7 +10,7 @@
 
 [Live API docs](https://switchyard-llm-gateway.onrender.com/docs) · [Deployment](docs/deploy.md) · [Benchmarks](#measured-results) · [Test cases](tests/test_gateway.py)
 
-> The free hosted demo runs a small SmolLM2 model with llama.cpp. Chat requires a private bearer key. The demo can sleep and loses its ledger on redeployment. For persistent local use, run Compose below.
+> The free hosted demo runs a small SmolLM2 model with llama.cpp. Chat requires a private bearer key. Supabase PostgreSQL keeps team spending and token totals across Render restarts. The demo can sleep, and its local Redis rate buckets reset on restart.
 
 ## Start locally
 
@@ -39,6 +39,7 @@ Bootstrap creates an ignored `.env` once. The demo reads the local key, sends th
 | 64 simultaneous requests, burst 7 | **7 admitted** · 57 rate limited |
 | 64 simultaneous requests, 255 nUSD budget, 51 nUSD each | **5 admitted** · 59 rejected · 0 held after completion |
 | Primary timeout, 503 or invalid JSON | **4/4 served by fallback** per case · primary skipped on request four |
+| Gateway restarted after spending the full 51 nUSD budget | **51 tokens retained** · next request rejected with 402 |
 | Stream interrupted after the first event | **No replay** · error event on upstream truncation |
 | 500 paired calls at concurrency 8 | **28.921 ms p95 added latency** |
 

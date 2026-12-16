@@ -172,3 +172,35 @@ async def test_reconciliation(setup, usage, reported, charged):
     row = (await c.get("/v1/usage")).json()
     assert row["spent"] == charged and row["held"] == 0
     assert row["reported_cost"] == reported
+
+
+async def test_restart_preserves_budget_and_usage(monkeypatch):
+    key = secrets.token_hex(32)
+    team = secrets.token_hex(12)
+    monkeypatch.setenv(
+        "TEAMS_JSON",
+        json.dumps([dict(name=team, keys=[key], budget=51, burst=10, refill=1)]),
+    )
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    monkeypatch.setenv("OLLAMA_INPUT", "1")
+    monkeypatch.setenv("OLLAMA_OUTPUT", "1")
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app),
+        base_url="http://test",
+        headers={"Authorization": "Bearer " + key},
+    ) as client:
+        async with (
+            app.router.lifespan_context(app),
+            httpx.AsyncClient(transport=httpx.MockTransport(success)) as mock,
+        ):
+            app.state.client = mock
+            assert (await client.post(URL, json=BODY)).status_code == 200
+            before = (await client.get("/v1/usage")).json()
+            assert before["spent"] == before["tokens"] == 51
+        async with (
+            app.router.lifespan_context(app),
+            httpx.AsyncClient(transport=httpx.MockTransport(success)) as mock,
+        ):
+            app.state.client = mock
+            assert (await client.get("/v1/usage")).json() == before
+            assert (await client.post(URL, json=BODY)).status_code == 402

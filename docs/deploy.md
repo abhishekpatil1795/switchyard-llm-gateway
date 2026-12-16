@@ -7,7 +7,7 @@
 | | Compose | Free Render demo |
 | --- | --- | --- |
 | Inference | Ollama with optional paid fallback | SmolLM2-135M-Instruct via llama.cpp |
-| Storage | Named PostgreSQL and Redis volumes | Disposable processes inside one container |
+| Storage | Named PostgreSQL and Redis volumes | Persistent Supabase PostgreSQL and temporary Redis |
 | Monitoring | Prometheus and Grafana | Authenticated metrics endpoint |
 | Use | Development and private evaluation | Short, authenticated demonstrations |
 
@@ -31,9 +31,23 @@ For key rotation, generate a new high-entropy key with at least 24 characters, a
 
 ## Free Render deployment
 
+### Provision the ledger once
+
+1. Create a free Supabase project near the Render service. Run [ops/supabase.sql](../ops/supabase.sql) in the SQL editor once as the database administrator. This creates a private schema, restricted login role and row security policies. Keep the schema outside the Data API. The gateway enforces team isolation.
+2. Set a strong random password for the new role through a secure administrator connection using the psql command `\password switchyard_app`. Keep the database administrator credential out of Render.
+3. In Supabase Connect, copy the [session pooler](https://supabase.com/docs/guides/database/connecting-to-postgres) hostname and project reference. Use port 5432. In Render set `DATABASE_URL` to the following format, replacing placeholders and URL-encoding the password.
+
+```text
+postgresql://switchyard_app.PROJECT_REF:PASSWORD@SESSION_POOLER_HOST:5432/postgres?sslmode=verify-full&sslrootcert=/srv/supabase-ca.crt
+```
+
+The image includes the [public Supabase CA certificate](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt) for [TLS verification](https://supabase.com/docs/guides/platform/ssl-enforcement). Refresh this file when the project certificate authority rotates. Each instance uses up to five database connections. A missing URL or inaccessible schema stops startup. Never provision a replacement ledger on a cold start.
+
+### Deploy the gateway
+
 Create a Docker web service from the repository, using the **free** plan, root build context, `ops/Render.Dockerfile` and health path `/ready`. Set `TEAMS_JSON` in the service environment using a new key. Leave external fallback disabled. The service reads `PORT`. The image downloads [quantized SmolLM2 weights](https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF) at a pinned revision and checks SHA-256 during build. See the [model card](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) for its intended uses.
 
-The demo runs one inference slot, local Redis and PostgreSQL on a private socket. Its filesystem is ephemeral. Use short prompts and low concurrency. Expect cold starts after idle periods. The deployed service uses manual releases. Deploy a reviewed commit from the Render dashboard and verify both response modes after release.
+The demo runs one inference slot and local Redis. Restarting it resets the request bucket, breaker state and process counters. Supabase stores spend, outstanding holds, opening token totals and per-request usage. Budget ceilings remain in Render's TEAMS_JSON environment variable. Keep team names stable across deployments. If the free database pauses, restore it in Supabase before restarting the gateway. Use short prompts and low concurrency. Expect cold starts after idle periods. The deployed service uses manual releases. Deploy a reviewed commit from the Render dashboard and verify both response modes after release.
 
 To run the hosted smoke test from PowerShell when a private `.env.render` containing `GATEWAY_KEY` is available locally, run the following from the repository root.
 
@@ -57,11 +71,11 @@ Terminate TLS at a reverse proxy. Disable response buffering for SSE. Limit requ
 - **Readiness** checks both stores. It does not generate a model response. Keep a separate authenticated smoke test for the inference path.
 - **Monitoring** uses the six panels in [dashboard.json](../ops/dashboard.json). Watch for `gateway_errors_total`, frequent open circuits and failed attempts. The routing histogram excludes admission. Use the paired load test for overhead.
 - **Stuck reservations** require reconciliation. Review pending rows after draining in-flight requests. Confirm charges against provider records before changing the ledger. The guarded [settlement query](../gateway/store.py) updates the account and request together. Never release a hold solely because it is old.
-- **Rollback** uses the previous tested image with compatible database schema. Retain database backups. A rollback of the standalone demo can reset all counters and budgets.
+- **Rollback** uses the previous tested image with compatible database schema. Retain database backups. For Render, avoid releases predating external storage because they write to a separate disposable ledger.
 
 ```sql
 SELECT id, team, created_at, reserved
-FROM requests
+FROM switchyard.requests
 WHERE status = 'pending' AND created_at < now() - interval '10 minutes'
 ORDER BY created_at;
 ```

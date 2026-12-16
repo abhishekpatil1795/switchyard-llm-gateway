@@ -17,6 +17,8 @@ def environment():
         env["DATABASE_URL"] = (
             f"postgresql://postgres:{password}@127.0.0.1:15432/postgres"
         )
+        if env.get("LEDGER_SCHEMA") == "switchyard":
+            env["DATABASE_URL"] += "?role=switchyard_app&search_path=switchyard"
     env.setdefault("REDIS_URL", "redis://127.0.0.1:16379")
     return env
 

@@ -17,6 +17,12 @@ jobs:
       - run: uv run python scripts/bootstrap.py
       - run: docker compose -f compose.test.yaml up -d --wait
       - run: uv run python scripts/check.py
+      - name: Verify restricted ledger role and restart persistence
+        env:
+          LEDGER_SCHEMA: switchyard
+        run: |
+          docker compose -f compose.test.yaml exec -T db psql -U postgres -v ON_ERROR_STOP=1 < ops/supabase.sql
+          uv run python scripts/check.py
       - run: uv run python -m scripts.load -n 100 -c 4
       - run: docker compose config --quiet && docker compose build gateway
       - if: always()
