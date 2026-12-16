@@ -1,0 +1,1153 @@
+{
+  "gateway": {
+    "prompt": "What does an LLM gateway do? Answer in one short sentence.",
+    "rows": [
+      {
+        "ms": 6771,
+        "status": 200,
+        "via": "ollama"
+      }
+    ],
+    "ledger": {
+      "budget": 1000000000,
+      "spent": 0,
+      "held": 0,
+      "tokens": 54,
+      "reported_cost": 0
+    },
+    "chunks": [
+      [
+        6196,
+        "An"
+      ],
+      [
+        6237,
+        " L"
+      ],
+      [
+        6257,
+        "LM"
+      ],
+      [
+        6273,
+        " gateway"
+      ],
+      [
+        6291,
+        " acts"
+      ],
+      [
+        6308,
+        " as"
+      ],
+      [
+        6325,
+        " an"
+      ],
+      [
+        6342,
+        " intermediary"
+      ],
+      [
+        6359,
+        " that"
+      ],
+      [
+        6376,
+        " routes"
+      ],
+      [
+        6393,
+        " requests"
+      ],
+      [
+        6411,
+        " to"
+      ],
+      [
+        6428,
+        " large"
+      ],
+      [
+        6445,
+        " language"
+      ],
+      [
+        6463,
+        " models"
+      ],
+      [
+        6480,
+        " and"
+      ],
+      [
+        6497,
+        " returns"
+      ],
+      [
+        6514,
+        " responses"
+      ],
+      [
+        6531,
+        " to"
+      ],
+      [
+        6549,
+        " users"
+      ],
+      [
+        6567,
+        ","
+      ],
+      [
+        6584,
+        " often"
+      ],
+      [
+        6602,
+        " managing"
+      ],
+      [
+        6619,
+        " access"
+      ],
+      [
+        6637,
+        ","
+      ],
+      [
+        6654,
+        " authentication"
+      ],
+      [
+        6672,
+        ","
+      ],
+      [
+        6689,
+        " and"
+      ],
+      [
+        6706,
+        " performance"
+      ],
+      [
+        6724,
+        " optimization"
+      ],
+      [
+        6741,
+        "."
+      ]
+    ]
+  },
+  "breaker": {
+    "prompt": "Explain a circuit breaker in software in one simple sentence.",
+    "rows": [
+      {
+        "ms": 737,
+        "status": 200,
+        "via": "ollama"
+      }
+    ],
+    "ledger": {
+      "budget": 1000000000,
+      "spent": 0,
+      "held": 0,
+      "tokens": 55,
+      "reported_cost": 0
+    },
+    "chunks": [
+      [
+        76,
+        "A"
+      ],
+      [
+        100,
+        " circuit"
+      ],
+      [
+        123,
+        " breaker"
+      ],
+      [
+        144,
+        " in"
+      ],
+      [
+        164,
+        " software"
+      ],
+      [
+        183,
+        " is"
+      ],
+      [
+        203,
+        " a"
+      ],
+      [
+        222,
+        " mechanism"
+      ],
+      [
+        241,
+        " that"
+      ],
+      [
+        262,
+        " temporarily"
+      ],
+      [
+        282,
+        " stops"
+      ],
+      [
+        301,
+        " and"
+      ],
+      [
+        321,
+        " alerts"
+      ],
+      [
+        341,
+        " when"
+      ],
+      [
+        360,
+        " a"
+      ],
+      [
+        380,
+        " service"
+      ],
+      [
+        399,
+        " call"
+      ],
+      [
+        419,
+        " fails"
+      ],
+      [
+        439,
+        " too"
+      ],
+      [
+        457,
+        " often"
+      ],
+      [
+        474,
+        ","
+      ],
+      [
+        492,
+        " preventing"
+      ],
+      [
+        510,
+        " the"
+      ],
+      [
+        528,
+        " system"
+      ],
+      [
+        545,
+        " from"
+      ],
+      [
+        564,
+        " continuously"
+      ],
+      [
+        583,
+        " trying"
+      ],
+      [
+        600,
+        " to"
+      ],
+      [
+        618,
+        " connect"
+      ],
+      [
+        636,
+        " and"
+      ],
+      [
+        654,
+        " worsening"
+      ],
+      [
+        671,
+        " the"
+      ],
+      [
+        689,
+        " problem"
+      ],
+      [
+        707,
+        "."
+      ]
+    ]
+  },
+  "redis": {
+    "prompt": "Why use Redis for rate limiting? Answer in one short sentence.",
+    "rows": [
+      {
+        "ms": 639,
+        "status": 200,
+        "via": "ollama"
+      }
+    ],
+    "ledger": {
+      "budget": 1000000000,
+      "spent": 0,
+      "held": 0,
+      "tokens": 52,
+      "reported_cost": 0
+    },
+    "chunks": [
+      [
+        73,
+        "Redis"
+      ],
+      [
+        96,
+        " is"
+      ],
+      [
+        115,
+        " used"
+      ],
+      [
+        134,
+        " for"
+      ],
+      [
+        154,
+        " rate"
+      ],
+      [
+        173,
+        " limiting"
+      ],
+      [
+        191,
+        " because"
+      ],
+      [
+        210,
+        " it"
+      ],
+      [
+        229,
+        " provides"
+      ],
+      [
+        249,
+        " fast"
+      ],
+      [
+        267,
+        ","
+      ],
+      [
+        285,
+        " in"
+      ],
+      [
+        305,
+        "-memory"
+      ],
+      [
+        323,
+        " storage"
+      ],
+      [
+        343,
+        " and"
+      ],
+      [
+        362,
+        " supports"
+      ],
+      [
+        381,
+        " efficient"
+      ],
+      [
+        400,
+        " key"
+      ],
+      [
+        418,
+        "-value"
+      ],
+      [
+        437,
+        " operations"
+      ],
+      [
+        456,
+        " to"
+      ],
+      [
+        474,
+        " track"
+      ],
+      [
+        490,
+        " and"
+      ],
+      [
+        508,
+        " enforce"
+      ],
+      [
+        525,
+        " request"
+      ],
+      [
+        542,
+        " frequencies"
+      ],
+      [
+        559,
+        " in"
+      ],
+      [
+        576,
+        " real"
+      ],
+      [
+        593,
+        " time"
+      ],
+      [
+        610,
+        "."
+      ]
+    ]
+  },
+  "failover": {
+    "prompt": "hi",
+    "rows": [
+      {
+        "ms": 88,
+        "status": 200,
+        "via": "deepseek",
+        "upstream": [
+          503,
+          200
+        ]
+      },
+      {
+        "ms": 159,
+        "status": 200,
+        "via": "deepseek",
+        "upstream": [
+          503,
+          200
+        ]
+      },
+      {
+        "ms": 231,
+        "status": 200,
+        "via": "deepseek",
+        "upstream": [
+          503,
+          200
+        ]
+      },
+      {
+        "ms": 300,
+        "status": 200,
+        "via": "deepseek",
+        "upstream": [
+          200
+        ]
+      }
+    ],
+    "ledger": {
+      "budget": 1000000000,
+      "spent": 204,
+      "held": 0,
+      "tokens": 204,
+      "reported_cost": 204
+    },
+    "chunks": []
+  },
+  "rate": {
+    "prompt": "hi",
+    "rows": [
+      {
+        "ms": 333,
+        "status": 200,
+        "via": "ollama"
+      },
+      {
+        "ms": 342,
+        "status": 200,
+        "via": "ollama"
+      },
+      {
+        "ms": 346,
+        "status": 200,
+        "via": "ollama"
+      },
+      {
+        "ms": 358,
+        "status": 200,
+        "via": "ollama"
+      },
+      {
+        "ms": 354,
+        "status": 200,
+        "via": "ollama"
+      },
+      {
+        "ms": 218,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 368,
+        "status": 200,
+        "via": "ollama"
+      },
+      {
+        "ms": 340,
+        "status": 200,
+        "via": "ollama"
+      },
+      {
+        "ms": 220,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 220,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 218,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 219,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 219,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 219,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 220,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 220,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 220,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 221,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 219,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 221,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 221,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 221,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 221,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 222,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 221,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 222,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 222,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 222,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 222,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 222,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 222,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 223,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 223,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 223,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 223,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 223,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 223,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 223,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 224,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 224,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 224,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 224,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 224,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 229,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 224,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 225,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 229,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 230,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 225,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 229,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 224,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 225,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 225,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 225,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 225,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 227,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 226,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 226,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 228,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 227,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 226,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 232,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 228,
+        "status": 429,
+        "via": null
+      },
+      {
+        "ms": 228,
+        "status": 429,
+        "via": null
+      }
+    ],
+    "ledger": {
+      "budget": 1000000000,
+      "spent": 357,
+      "held": 0,
+      "tokens": 357,
+      "reported_cost": 357
+    },
+    "chunks": []
+  },
+  "budget": {
+    "prompt": "hi",
+    "rows": [
+      {
+        "ms": 380,
+        "status": 200,
+        "via": "ollama"
+      },
+      {
+        "ms": 318,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 316,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 320,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 318,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 381,
+        "status": 200,
+        "via": "ollama"
+      },
+      {
+        "ms": 313,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 310,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 381,
+        "status": 200,
+        "via": "ollama"
+      },
+      {
+        "ms": 319,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 320,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 315,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 380,
+        "status": 200,
+        "via": "ollama"
+      },
+      {
+        "ms": 312,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 383,
+        "status": 200,
+        "via": "ollama"
+      },
+      {
+        "ms": 314,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 321,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 324,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 327,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 326,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 329,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 329,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 330,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 332,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 377,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 364,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 377,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 378,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 363,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 364,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 366,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 356,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 362,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 366,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 358,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 359,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 365,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 354,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 348,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 362,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 351,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 331,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 335,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 378,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 351,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 335,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 334,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 339,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 336,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 341,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 376,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 343,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 342,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 346,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 346,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 347,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 347,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 350,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 372,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 374,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 370,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 376,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 378,
+        "status": 402,
+        "via": null
+      },
+      {
+        "ms": 369,
+        "status": 402,
+        "via": null
+      }
+    ],
+    "ledger": {
+      "budget": 255,
+      "spent": 255,
+      "held": 0,
+      "tokens": 255,
+      "reported_cost": 255
+    },
+    "chunks": []
+  }
+}

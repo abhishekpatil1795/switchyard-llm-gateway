@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fa" />
+    <title>Switchyard · Interactive LLM gateway demo</title>
+    <meta
+      name="description"
+      content="See how Switchyard routes a model request, recovers from an outage and enforces shared team limits. Interactive traces from a FastAPI, PostgreSQL and Redis gateway by Abhishek Patil."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+      <symbol id="brand" viewBox="0 0 40 40">
+        <path
+          d="M7 25h5c8 0 8-13 16-13h5m-5-5 5 5-5 5M7 15h5c8 0 8 13 16 13h5m-5-5 5 5-5 5"
+          stroke-width="3.3"
+        />
+      </symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" />
+      </symbol>
+      <symbol id="git" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .6a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.2c-3.22.7-3.9-1.37-3.9-1.37-.53-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.26.46-2.3 1.2-3.1-.12-.29-.52-1.48.11-3.07 0 0 .98-.31 3.2 1.19a11.2 11.2 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.59.24 2.78.12 3.07a4.49 4.49 0 0 1 1.19 3.1c0 4.46-2.71 5.44-5.3 5.73.41.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .6Z"
+        />
+      </symbol>
+      <symbol id="wave" viewBox="0 0 24 24">
+        <path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4" />
+      </symbol>
+      <symbol id="split" viewBox="0 0 24 24">
+        <path
+          d="M3 12h4c5 0 4-7 9-7h5m-3-3 3 3-3 3M7 12c5 0 4 7 9 7h5m-3-3 3 3-3 3"
+        />
+      </symbol>
+      <symbol id="gauge" viewBox="0 0 24 24">
+        <path d="M3 19a10 10 0 1 1 18 0H3Zm9-5 5-6" />
+        <circle cx="12" cy="14" r="1" />
+      </symbol>
+      <symbol id="wallet" viewBox="0 0 24 24">
+        <path
+          d="M21 9V6H5a2 2 0 0 1-.2-4H18v4M3 4v15a2 2 0 0 0 2 2h16v-5M22 10h-5a3 3 0 0 0 0 6h5Z"
+        />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" d="m6 4 13 8-13 8Z" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path stroke-width="4" d="M8 5v14M16 5v14" />
+      </symbol>
+      <symbol id="again" viewBox="0 0 24 24">
+        <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7" />
+      </symbol>
+      <symbol id="info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5m0-9v.5" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M5 19 19 5" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <img src="mark.svg" width="37" height="37" alt="" />Switchyard<span
+            >LLM Gateway</span
+          >
+        </div>
+        <div class="links">
+          <button id="guide">
+            <svg><use href="#info" /></svg>How it works</button
+          ><a
+            class="source"
+            href="https://github.com/abhishekpatil1795/switchyard-llm-gateway"
+            target="_blank"
+            rel="noopener"
+            ><svg><use href="#git" /></svg>GitHub<svg><use href="#link" /></svg
+          ></a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>LLM gateway playground</h1>
+          <p>
+            Follow a request through the gateway, then see how it handles
+            failures and traffic spikes.
+          </p>
+        </div>
+        <div class="by">
+          Built by
+          <a href="https://github.com/abhishekpatil1795"
+            >Abhishek Patil <svg><use href="#link" /></svg
+          ></a>
+        </div>
+      </div>
+      <nav aria-label="Select a recorded scenario">
+        <button data-mode="stream" aria-pressed="true">
+          <svg><use href="#wave" /></svg>Streaming
+        </button>
+        <button data-mode="failover">
+          <svg><use href="#split" /></svg>Provider failover
+        </button>
+        <button data-mode="rate">
+          <svg><use href="#gauge" /></svg>Rate limiting
+        </button>
+        <button data-mode="budget">
+          <svg><use href="#wallet" /></svg>Team budget
+        </button>
+      </nav>
+      <section class="stage">
+        <div class="flow">
+          <div class="maptitle">
+            <span><i></i>Request path</span
+            ><span class="tag" id="kind">Recorded trace</span>
+          </div>
+          <div class="map">
+            <svg
+              viewBox="0 0 660 296"
+              role="img"
+              aria-label="A client connects to Switchyard, which selects Ollama or a fallback provider."
+            >
+              <defs>
+                <filter
+                  id="blur"
+                  x="-150%"
+                  y="-150%"
+                  width="400%"
+                  height="400%"
+                >
+                  <feGaussianBlur stdDeviation="5" />
+                </filter>
+                <linearGradient id="metal" x2="0" y2="1">
+                  <stop stop-color="#253b50" />
+                  <stop offset="1" stop-color="#142335" />
+                </linearGradient>
+                <linearGradient id="jade" x2=".8" y2="1">
+                  <stop stop-color="#9afbdd" />
+                  <stop offset="1" stop-color="#38dca9" />
+                </linearGradient>
+              </defs>
+              <g id="rails" fill="none">
+                <path id="entry" d="M106 146H253" />
+                <path id="upper" d="M339 146H381C441 146 414 66 477 66H524" />
+                <path id="lower" d="M339 146H381C441 146 414 226 477 226H524" />
+              </g>
+              <g id="packet"></g>
+              <g class="server" transform="translate(74 146)">
+                <rect x="-32" y="-32" width="64" height="64" rx="16" />
+                <g class="stroke">
+                  <rect x="-16" y="-13" width="32" height="26" rx="4" />
+                  <path d="m-9-5 5 5-5 5M1 5h7" />
+                </g>
+                <text y="57">Client</text>
+                <text class="sub" id="clientLabel" y="76">1 request</text>
+              </g>
+              <g transform="translate(297 146)" class="server">
+                <circle r="68" class="orbit" />
+                <circle r="57" class="orbit" />
+                <rect
+                  class="core"
+                  x="-43"
+                  y="-43"
+                  width="86"
+                  height="86"
+                  rx="22"
+                />
+                <use
+                  class="stroke"
+                  href="#brand"
+                  x="-27"
+                  y="-27"
+                  width="54"
+                  height="54"
+                  style="color: #0b302e"
+                />
+                <text y="89">Switchyard</text>
+                <text class="sub" y="109" id="gatewayLabel">
+                  FastAPI gateway
+                </text>
+              </g>
+              <g
+                id="primary"
+                transform="translate(557 66)"
+                class="server active"
+              >
+                <rect x="-32" y="-32" width="64" height="64" rx="16" />
+                <g class="stroke">
+                  <path
+                    d="M-13 3q-5-5 0-11l-1-10q0-5 4-2l7 9q3-1 6 0l7-9q4-3 4 2L13-8q5 6 0 11 3 11-6 14H-7Q-16 14-13 3Z"
+                  />
+                  <ellipse cy="9" rx="8" ry="6" />
+                  <path d="M-7 0h.4M7 0h.4M-2 8h4m-2 0v3" />
+                </g>
+                <circle class="led" cx="28" cy="-28" r="6" />
+                <text y="56">Ollama</text>
+                <text class="sub" y="75" id="primaryLabel">Primary</text>
+              </g>
+              <g
+                id="backup"
+                transform="translate(557 220)"
+                class="server muted"
+              >
+                <rect x="-32" y="-32" width="64" height="64" rx="16" />
+                <g class="stroke">
+                  <path
+                    d="m-18-5 17-9 17 9-17 9Z M-18 3l17 9 17-9M-18 11l17 9 17-9"
+                  />
+                </g>
+                <circle class="led" cx="28" cy="-28" r="6" />
+                <text y="55">DeepSeek</text>
+                <text class="sub" y="73" id="backupLabel">Standby</text>
+              </g>
+            </svg>
+          </div>
+          <div class="controls">
+            <button id="toggle" disabled>Loading</button>
+            <input
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              id="seek"
+              aria-label="Replay position"
+            />
+            <span id="elapsed"></span>
+            <select id="speed" aria-label="Playback speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+        </div>
+        <div class="inspector">
+          <div class="tabs">
+            <h2 id="panelTitle">Response</h2>
+            <div>
+              <button id="summary" aria-pressed="true">Preview</button
+              ><button id="json" aria-pressed="false">JSON</button>
+            </div>
+          </div>
+          <div id="preview"></div>
+          <pre id="raw" hidden tabindex="0"></pre>
+          <div id="stats"></div>
+        </div>
+      </section>
+      <div class="caption">
+        <span id="note"
+          >Recorded requests · Playback timing adjusted for clarity.</span
+        ><a id="data" href="traces.json" target="_blank" rel="noopener"
+          >Trace data <svg><use href="#link" /></svg
+        ></a>
+      </div>
+      <section class="proof">
+        <h2>Performance snapshot</h2>
+        <div class="numbers">
+          <a
+            href="https://github.com/abhishekpatil1795/switchyard-llm-gateway/blob/e080feed39b45665d8d8ce29499869e706c14c9a/load.json"
+            target="_blank"
+            rel="noopener"
+            ><small
+              >p95 gateway overhead <svg><use href="#link" /></svg></small
+            ><b>28.921 <em>ms</em></b
+            ><span>500 paired calls · concurrency 8</span></a
+          >
+          <button data-mode="failover">
+            <small
+              >Fallback success <svg><use href="#link" /></svg></small
+            ><b>4 <em>of 4</em></b
+            ><span>Three simulated 503s, then a bypass</span>
+          </button>
+          <button data-mode="rate">
+            <small
+              >Rate limit <svg><use href="#link" /></svg></small
+            ><b>7 <em>of 64</em></b
+            ><span>Requests admitted with a burst of 7</span>
+          </button>
+          <button data-mode="budget">
+            <small
+              >Budget remaining on hold <svg><use href="#link" /></svg></small
+            ><b>0 <em>nUSD</em></b
+            ><span>All five admitted calls settled</span>
+          </button>
+        </div>
+      </section>
+      <footer>
+        <span
+          >Abhishek Patil &nbsp; / &nbsp; FastAPI · PostgreSQL · Redis ·
+          Ollama</span
+        ><a
+          href="https://github.com/abhishekpatil1795/switchyard-llm-gateway#measured-results"
+          >Benchmark methodology <svg><use href="#link" /></svg
+        ></a>
+      </footer>
+    </main>
+    <dialog id="about">
+      <div class="tabs">
+        <h2>How it works</h2>
+        <button id="dismiss" aria-label="Close">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <p>
+        Switchyard is a Python gateway for teams that share language models.
+        Each bearer key identifies a team. A Redis script limits the request
+        rate, then PostgreSQL reserves the maximum estimated cost before the
+        model runs.
+      </p>
+      <p>
+        <strong>Streaming</strong> replays three local Ollama answers from Qwen3
+        4B Instruct. Playback is paced for readability. The trace records actual
+        timings, including model warm-up.
+      </p>
+      <p>
+        <strong>Failover and limits</strong> use real PostgreSQL, Redis and
+        gateway code with mocked provider responses. The budget test uses
+        synthetic prices in billionths of a dollar (nUSD). The overhead
+        benchmark is a separate local run with a zero-delay mock.
+      </p>
+      <p>
+        These recordings run entirely in your browser. No key, sign-in or live
+        inference is required.
+      </p>
+      <a
+        class="source"
+        href="https://github.com/abhishekpatil1795/switchyard-llm-gateway/tree/gh-pages"
+        target="_blank"
+        rel="noopener"
+        >View capture code <svg><use href="#link" /></svg
+      ></a>
+    </dialog>
+  </body>
+</html>
